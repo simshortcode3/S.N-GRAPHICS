@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers | S.N GRAPHICS</title>
+  <link rel="stylesheet" href="styles10.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .job-listing {
+      padding: 2rem;
+      background: #f9f9f9;
+      border-radius: 12px;
+      margin: 1rem 0;
+      transition: all 0.3s ease;
+    }
+    .job-listing:hover {
+      background: #eee;
+      transform: scale(1.01);
+    }
+    .job-listing h3 {
+      margin-bottom: 0.5rem;
+    }
+    .job-listing p {
+      margin-bottom: 1rem;
+    }
+    .apply-btn {
+      display: inline-block;
+      background: #6B21A8;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+    .apply-btn:hover {
+      background: #4C1D95;
+    }
+  </style>
+</head>
+<body>
+  <div class="dark-mode-toggle" onclick="toggleDarkMode()">
+    <div class="toggle-thumb"></div>
+  </div>
+
+  <header>
+    <button class="menu-toggle" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html" class="active">Careers</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero-section fade-in-up">
+    <h1>Join Our Team</h1>
+    <p>Explore exciting career opportunities at S.N GRAPHICS. We're looking for creative thinkers, problem solvers, and tech lovers.</p>
+  </section>
+
+  <section class="services-section fade-in-up">
+    <h2>Open Positions</h2>
+
+    <div class="job-listing">
+      <h3>Graphic Designer</h3>
+      <p>Design eye-catching visuals for digital and print platforms. Adobe suite mastery required.</p>
+      <a href="mailto:njengasimon007@gmail.com?subject=Graphic%20Designer%20Application" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="job-listing">
+      <h3>Frontend Web Developer</h3>
+      <p>Craft interactive and responsive user interfaces using HTML, CSS, JS, and modern frameworks.</p>
+      <a href="mailto:njengasimon007@gmail.com?subject=Frontend%20Developer%20Application" class="apply-btn">Apply Now</a>
+    </div>
+
+    <div class="job-listing">
+      <h3>ICT Technician</h3>
+      <p>Handle installations, support, and maintenance for IT infrastructure at client locations.</p>
+      <a href="mailto:njengasimon007@gmail.com?subject=ICT%20Technician%20Application" class="apply-btn">Apply Now</a>
+    </div>
+  </section>
+
+  <section class="contact-section fade-in-up">
+    <h2>Don't see your dream role?</h2>
+    <p>We're always open to meeting talented individuals. Drop us a message with your resume.</p>
+    <div class="contact-buttons">
+      <a href="mailto:njengasimon007@gmail.com" class="email-btn">Email Resume</a>
+      <a href="https://wa.me/254797723863" class="whatsapp-btn">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <a href="https://wa.me/254797723863" class="floating-whatsapp" title="Chat on WhatsApp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <button id="scrollToTopBtn" title="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  
+  <!-- Footer -->
+  <footer>
+    <p><b>&copy; <span id="year"></span> S.N GRAPHICS 2025.All rights reserved</b></p>
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="services.html"><i class="fas fa-cogs"></i></a>
+    <a href="portfolio.html"><i class="fas fa-briefcase"></i></a>
+    <a href="blog.html"><i class="fas fa-blog"></i></a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i></a>
+    <a href="careers.html"><i class="fas fa-users"></i></a>
+    <a href="contact.html"><i class="fas fa-envelope"></i></a><br>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+  </footer>
+
+  <script>
+    function toggleMenu(button) {
+      document.querySelector('.nav-menu').classList.toggle('active');
+      button.classList.toggle('active');
+    }
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const toggle = document.querySelector('.dark-mode-toggle');
+      toggle.setAttribute('aria-checked', document.body.classList.contains('dark-mode'));
+    }
+    window.onload = () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+    };
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollToTopBtn.classList.add('show');
+      } else {
+        scrollToTopBtn.classList.remove('show');
+      }
+    });
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

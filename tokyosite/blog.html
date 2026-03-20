@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Services | S.N GRAPHICS</title>
+  <link rel="stylesheet" href="styles10.css" />
+  <style>
+    /* Floating WhatsApp Icon */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #6B21A8; /* Deep purple */
+      color: #fff;
+      border-radius: 50%;
+      padding: 16px;
+      font-size: 24px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .floating-whatsapp:hover {
+      background: #4C1D95;
+      transform: scale(1.1);
+    }
+    .floating-whatsapp i {
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .floating-whatsapp {
+        padding: 12px;
+        font-size: 20px;
+      }
+    }
+
+    /* Scroll to Top Button */
+    #scrollToTopBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #6B21A8;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 14px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+      z-index: 1000;
+    }
+    #scrollToTopBtn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    #scrollToTopBtn:hover {
+      background: #4C1D95;
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background-color: #1e1b2c;
+      color: #ddd;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    body.dark-mode header,
+    body.dark-mode footer {
+      background-color: #2a2450;
+      color: #ddd;
+    }
+    body.dark-mode a {
+      color: #b57de8;
+    }
+    body.dark-mode a:hover,
+    body.dark-mode .nav-menu li a.active {
+      color: #d8b4fe;
+    }
+    body.dark-mode .floating-whatsapp {
+      background: #9d7edd;
+      color: #1e1b2c;
+    }
+    body.dark-mode .floating-whatsapp:hover {
+      background: #b59fff;
+    }
+    body.dark-mode #scrollToTopBtn {
+      background: #9d7edd;
+      color: #1e1b2c;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+    body.dark-mode #scrollToTopBtn:hover {
+      background: #b59fff;
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Toggle Switch */
+    .dark-mode-toggle {
+      position: fixed;
+      top: 20px;
+      right: 80px;
+      z-index: 1100;
+      cursor: pointer;
+      width: 50px;
+      height: 26px;
+      background: #6B21A8;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      transition: background 0.4s ease;
+    }
+    .dark-mode-toggle .toggle-thumb {
+      background: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+      transform: translateX(0);
+    }
+    body.dark-mode .dark-mode-toggle {
+      background: #d8b4fe;
+    }
+    body.dark-mode .dark-mode-toggle .toggle-thumb {
+      transform: translateX(24px);
+    }
+
+    /* Reuse fade-in-up animation from before */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s forwards;
+      animation-delay: 0.3s;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+
+  <!-- Font Awesome for WhatsApp & Arrow Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+  <!-- Dark Mode Toggle -->
+  <div class="dark-mode-toggle" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle dark mode" onclick="toggleDarkMode()" onkeydown="if(event.key==='Enter'){toggleDarkMode()}">
+    <div class="toggle-thumb"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <button class="menu-toggle" onclick="toggleMenu(this)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero-section fade-in-up">
+    <h1>Our Blog</h1>
+    <p>Insights, trends, and updates from the world of design, tech, and branding.</p>
+  </section>
+
+  <section class="blog-posts fade-in-up">
+    <article class="blog-card">
+      <h2>Why Your Business Needs a Strong Brand</h2>
+      <p>Brand identity builds trust and loyalty. Discover how S.N GRAPHICS helps you stand out.</p>
+      <a href="blogf1.html">Read More</a>
+    </article>
+
+    <article class="blog-card">
+      <h2>Top Web Design Trends of 2025</h2>
+      <p>From minimalism to motion UI — we break down the latest innovations shaping the web.</p>
+      <a href="blogf2.html">Read More</a>
+    </article>
+
+    <article class="blog-card">
+      <h2>Creative AI Tools for Designers</h2>
+      <p>Explore how artificial intelligence is transforming the design process.</p>
+      <a href="blogf3.html">Read More</a>
+    </article>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="contact-section fade-in-up">
+    <h2>Want to Work With Us?</h2>
+    <p>Reach out for design, web, branding, and ICT solutions tailored for your goals.</p>
+    <div class="contact-buttons">
+      <a href="mailto:njengasimon007@gmail.com" class="email-btn">Email Us</a>
+      <a href="https://wa.me/254797723863" class="whatsapp-btn">WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/254797723863" class="floating-whatsapp" title="Chat on WhatsApp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Scroll to Top -->
+  <button id="scrollToTopBtn" title="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  <footer>
+    <p><b>&copy; <span id="year"></span> S.N GRAPHICS 2025.All rights reserved</b></p>
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="services.html"><i class="fas fa-cogs"></i></a>
+    <a href="portfolio.html"><i class="fas fa-briefcase"></i></a>
+    <a href="blog.html"><i class="fas fa-blog"></i></a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i></a>
+    <a href="careers.html"><i class="fas fa-users"></i></a>
+    <a href="contact.html"><i class="fas fa-envelope"></i></a><br>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+  </footer>
+
+  <script>
+    // JS for dark mode, scroll to top, animations, etc.
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollToTopBtn.classList.toggle('show', window.scrollY > 300);
+    });
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | S.N GRAPHICS</title>
+  <link rel="stylesheet" href="styles10.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Basic Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s forwards;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .slide-in {
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: slideIn 0.8s forwards;
+    }
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* About Hero */
+    .about-hero {
+      background: linear-gradient(to right, #6B21A8, #4C1D95);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .about-hero img {
+      max-width: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    /* Section Styling */
+    .about-content, .mission-values, .team-section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .about-content p, .mission-values p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* Mission & Vision */
+    .mission-box {
+      background: #f3f4f6;
+      margin-top: 20px;
+      padding: 20px;
+      border-left: 5px solid #6B21A8;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .team-card {
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      background: #fafafa;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .team-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    /* Floating Elements and Buttons - Reuse styles from original */
+    .floating-whatsapp, #scrollToTopBtn, .dark-mode-toggle { position: fixed; z-index: 1000; }
+    .floating-whatsapp {
+      bottom: 20px; right: 20px;
+      background: #6B21A8; color: #fff; padding: 16px; border-radius: 50%;
+      font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .floating-whatsapp:hover { background: #4C1D95; transform: scale(1.1); }
+
+    #scrollToTopBtn {
+      bottom: 20px; left: 20px; background: #6B21A8;
+      color: white; border-radius: 50%; padding: 14px; font-size: 20px; opacity: 0; visibility: hidden;
+    }
+    #scrollToTopBtn.show { opacity: 1; visibility: visible; }
+
+    .dark-mode-toggle {
+      top: 20px; right: 80px; background: #6B21A8;
+      width: 50px; height: 26px; display: flex; align-items: center;
+      padding: 3px; border-radius: 15px; cursor: pointer;
+    }
+    .dark-mode-toggle .toggle-thumb {
+      background: white; width: 20px; height: 20px;
+      border-radius: 50%; transform: translateX(0);
+    }
+    body.dark-mode .dark-mode-toggle .toggle-thumb { transform: translateX(24px); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #f9fafb;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dark Mode Toggle -->
+  <div class="dark-mode-toggle" onclick="toggleDarkMode()">
+    <div class="toggle-thumb"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+   <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="about-hero fade-in">
+    <img src="C:\Users\SIMON NJENGA\Desktop\tokyosite\images\my new log.png" alt="S.N GRAPHICS Logo" />
+    <h1>Who We Are</h1>
+    <p>Empowering creativity through design and technology.</p>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-content fade-in">
+    <h2>About S.N GRAPHICS</h2>
+    <p>S.N GRAPHICS is a dynamic creative and tech agency based in Kenya. We specialize in graphic design, web development, branding, ICT support, and more. We combine aesthetics with functionality to deliver compelling digital experiences and business solutions that stand out.</p>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="mission-values fade-in">
+    <h2>Our Mission & Vision</h2>
+    <div class="mission-box">
+      <h3>Mission</h3>
+      <p>To deliver innovative digital solutions that enhance brand visibility and empower individuals and organizations to thrive in a tech-driven world.</p>
+    </div>
+    <div class="mission-box">
+      <h3>Vision</h3>
+      <p>To become the leading creative tech brand in Africa, recognized for excellence in digital transformation and design thinking.</p>
+    </div>
+  </section>
+
+  <!-- Our Team -->
+  <section class="team-section fade-in">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card slide-in">
+        <img src="C:\Users\SIMON NJENGA\Desktop\tokyosite\images\simon.jpg" alt="Simon Njenga" />
+        <h4>Simon Njenga</h4>
+        <p>Founder & Lead Designer</p>
+      </div>
+      <div class="team-card slide-in">
+        <img src="C:\Users\SIMON NJENGA\Desktop\tokyosite\images\mum.jpg" alt="Grace Wairimu"/>
+        <h4>Grace Wairimu</h4>
+        <p>Web Developer</p>
+      </div>
+      <div class="team-card slide-in">
+        <img src="C:\Users\SIMON NJENGA\Desktop\tokyosite\images\guks.jpg" alt="Francis Githutha"/>
+        <h4>Francis Githutha</h4>
+        <p>ICT Support Specialist</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/254797723863" class="floating-whatsapp" title="Chat on WhatsApp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTopBtn" title="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+    <!-- Contact Section -->
+  <section class="contact-section">
+    <h2>Let's Work Together</h2>
+    <p>Interested in working with S.N GRAPHICS? Let's bring your vision to life. Reach out today!</p>
+    <div class="contact-buttons">
+      <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox" class="email-btn">Email Me</a>
+      <a href="https://wa.me/254797723863" class="whatsapp-btn">WhatsApp</a>
+    </div>
+  </section>
+  <footer>
+    <p><b>&copy; <span id="year"></span> S.N GRAPHICS 2025.All rights reserved</b></p>
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="services.html"><i class="fas fa-cogs"></i></a>
+    <a href="portfolio.html"><i class="fas fa-briefcase"></i></a>
+    <a href="blog.html"><i class="fas fa-blog"></i></a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i></a>
+    <a href="careers.html"><i class="fas fa-users"></i></a>
+    <a href="contact.html"><i class="fas fa-envelope"></i></a><br>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+  </footer>
+  <!-- Scripts -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+    }
+
+    // Load dark mode preference
+    window.onload = () => {
+      if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+    };
+
+    // Scroll to top button
+    const scrollBtn = document.getElementById('scrollToTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('show', window.scrollY > 300);
+    });
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Web Design Trends of 2025 | S.N GRAPHICS</title>
+  <link rel="stylesheet" href="styles10.css" />
+  <style>
+    /* Floating WhatsApp Icon */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #6B21A8; /* Deep purple */
+      color: #fff;
+      border-radius: 50%;
+      padding: 16px;
+      font-size: 24px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .floating-whatsapp:hover {
+      background: #4C1D95;
+      transform: scale(1.1);
+    }
+    .floating-whatsapp i {
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .floating-whatsapp {
+        padding: 12px;
+        font-size: 20px;
+      }
+    }
+
+    /* Scroll to Top Button */
+    #scrollToTopBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #6B21A8;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 14px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+      z-index: 1000;
+    }
+    #scrollToTopBtn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    #scrollToTopBtn:hover {
+      background: #4C1D95;
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background-color: #1e1b2c;
+      color: #ddd;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    body.dark-mode header,
+    body.dark-mode footer {
+      background-color: #2a2450;
+      color: #ddd;
+    }
+    body.dark-mode a {
+      color: #b57de8;
+    }
+    body.dark-mode a:hover,
+    body.dark-mode .nav-menu li a.active {
+      color: #d8b4fe;
+    }
+    body.dark-mode .floating-whatsapp {
+      background: #9d7edd;
+      color: #1e1b2c;
+    }
+    body.dark-mode .floating-whatsapp:hover {
+      background: #b59fff;
+    }
+    body.dark-mode #scrollToTopBtn {
+      background: #9d7edd;
+      color: #1e1b2c;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+    body.dark-mode #scrollToTopBtn:hover {
+      background: #b59fff;
+      transform: scale(1.1);
+    }
+
+    /* Dark Mode Toggle Switch */
+    .dark-mode-toggle {
+      position: fixed;
+      top: 20px;
+      right: 80px;
+      z-index: 1100;
+      cursor: pointer;
+      width: 50px;
+      height: 26px;
+      background: #6B21A8;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      transition: background 0.4s ease;
+    }
+    .dark-mode-toggle .toggle-thumb {
+      background: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+      transform: translateX(0);
+    }
+    body.dark-mode .dark-mode-toggle {
+      background: #d8b4fe;
+    }
+    body.dark-mode .dark-mode-toggle .toggle-thumb {
+      transform: translateX(24px);
+    }
+
+    /* Reuse fade-in-up animation from before */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s forwards;
+      animation-delay: 0.3s;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Blog Post Styles */
+    .blog-post-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    .blog-post-header {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .blog-post-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #6B21A8;
+    }
+    .blog-post-meta {
+      color: #666;
+      font-style: italic;
+    }
+    .blog-post-image {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    .blog-post-content h2 {
+      color: #6B21A8;
+      margin-top: 2rem;
+    }
+    .blog-post-content p {
+      margin-bottom: 1.5rem;
+    }
+    .blog-post-content ul {
+      margin-bottom: 1.5rem;
+      padding-left: 2rem;
+    }
+    .blog-post-content li {
+      margin-bottom: 0.5rem;
+    }
+    .back-to-blog {
+      display: inline-block;
+      margin-top: 2rem;
+      color: #6B21A8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .back-to-blog:hover {
+      text-decoration: underline;
+    }
+
+    body.dark-mode .blog-post-title,
+    body.dark-mode .blog-post-content h2 {
+      color: #d8b4fe;
+    }
+    body.dark-mode .blog-post-meta {
+      color: #aaa;
+    }
+    body.dark-mode .back-to-blog {
+      color: #b59fff;
+    }
+  </style>
+
+  <!-- Font Awesome for WhatsApp & Arrow Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+  <!-- Dark Mode Toggle -->
+  <div class="dark-mode-toggle" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle dark mode" onclick="toggleDarkMode()" onkeydown="if(event.key==='Enter'){toggleDarkMode()}">
+    <div class="toggle-thumb"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <button class="menu-toggle" onclick="toggleMenu(this)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="blog-post-container fade-in-up">
+    <article class="blog-post-content">
+      <div class="blog-post-header">
+        <h1 class="blog-post-title">Top Web Design Trends of 2025</h1>
+        <p class="blog-post-meta">Published on June 3, 2025 by Simon Njenga</p>
+      </div>
+      
+      <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Web Design Trends 2025" class="blog-post-image">
+      
+      <p>The digital landscape is evolving at breakneck speed, and 2025 brings exciting new directions in web design. At S.N GRAPHICS, we're at the forefront of these innovations, helping businesses create websites that captivate and convert. Here are the trends shaping the web this year.</p>
+      
+      <h2>1. Hyper-Minimalism with Maximal Impact</h2>
+      <p>The "less is more" philosophy reaches new heights in 2025 with:</p>
+      <ul>
+        <li>Radical white space utilization</li>
+        <li>Monochrome palettes with single accent colors</li>
+        <li>Ultra-thin typography and geometric precision</li>
+        <li>Hidden navigation that appears only when needed</li>
+      </ul>
+      
+      <h2>2. AI-Powered Personalization</h2>
+      <p>Websites now adapt in real-time to individual users through:</p>
+      <ul>
+        <li>Dynamic content that changes based on user behavior</li>
+        <li>Customized color schemes matching user preferences</li>
+        <li>AI-generated layouts optimized for conversion</li>
+        <li>Predictive interfaces that anticipate user needs</li>
+      </ul>
+      
+      <h2>3. Kinetic Typography & Micro-Interactions</h2>
+      <p>Text becomes alive with:</p>
+      <ul>
+        <li>Animated headlines that respond to scrolling</li>
+        <li>Hover-triggered letter transformations</li>
+        <li>Subtle text vibrations for emphasis</li>
+        <li>Context-aware font weight adjustments</li>
+      </ul>
+      
+      <h2>4. Immersive 3D & Augmented Reality</h2>
+      <p>Websites break the flat design paradigm with:</p>
+      <ul>
+        <li>WebGL-powered 3D product visualizations</li>
+        <li>AR try-on features directly in browser</li>
+        <li>Parallax effects with depth perception</li>
+        <li>Virtual showrooms and interactive spaces</li>
+      </ul>
+      
+      <h2>5. Neo-Brutalism with a Refined Edge</h2>
+      <p>The raw aesthetic matures into:</p>
+      <ul>
+        <li>Intentional "unfinished" design elements</li>
+        <li>High-contrast color blocking</li>
+        <li>Visible grid systems and design frameworks</li>
+        <li>Asymmetric layouts with purpose</li>
+      </ul>
+      
+      <h2>6. Voice-Activated Navigation</h2>
+      <p>With voice search dominating, sites now feature:</p>
+      <ul>
+        <li>Voice-controlled menus and filters</li>
+        <li>Audio feedback for interactions</li>
+        <li>Conversational UI patterns</li>
+        <li>Multimodal input options</li>
+      </ul>
+      
+      <h2>7. Sustainable Web Design</h2>
+      <p>Eco-conscious practices emerge as:</p>
+      <ul>
+        <li>Low-energy color schemes (dark mode defaults)</li>
+        <li>Optimized assets for reduced data transfer</li>
+        <li>Carbon footprint calculators for pages</li>
+        <li>Minimalist approaches to reduce digital waste</li>
+      </ul>
+      
+      <h2>How S.N GRAPHICS Implements These Trends</h2>
+      <p>Our web design process incorporates:</p>
+      <ul>
+        <li>Future-proof responsive frameworks</li>
+        <li>Performance-optimized animations</li>
+        <li>AI integration for personalized experiences</li>
+        <li>Cutting-edge Web3 and AR capabilities</li>
+        <li>Accessibility-focused implementations</li>
+      </ul>
+      
+      <p>Ready to transform your digital presence with these 2025 trends? <a href="contact.html">Contact our team</a> to discuss how we can future-proof your website.</p>
+      
+      <a href="blog.html" class="back-to-blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+    </article>
+  </main>
+
+  <!-- Contact CTA -->
+  <section class="contact-section fade-in-up">
+    <h2>Want to Work With Us?</h2>
+    <p>Reach out for design, web, branding, and ICT solutions tailored for your goals.</p>
+    <div class="contact-buttons">
+      <a href="mailto:njengasimon007@gmail.com" class="email-btn">Email Us</a>
+      <a href="https://wa.me/254797723863" class="whatsapp-btn">WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/254797723863" class="floating-whatsapp" title="Chat on WhatsApp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Scroll to Top -->
+  <button id="scrollToTopBtn" title="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  <footer>
+    <p><b>&copy; <span id="year"></span> S.N GRAPHICS 2025. All rights reserved</b></p>
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="services.html"><i class="fas fa-cogs"></i></a>
+    <a href="portfolio.html"><i class="fas fa-briefcase"></i></a>
+    <a href="blog.html"><i class="fas fa-blog"></i></a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i></a>
+    <a href="careers.html"><i class="fas fa-users"></i></a>
+    <a href="contact.html"><i class="fas fa-envelope"></i></a><br>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+  </footer>
+
+  <script>
+    // JS for dark mode, scroll to top, animations, etc.
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollToTopBtn.classList.toggle('show', window.scrollY > 300);
+    });
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDarkMode = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDarkMode);
+    }
+
+    // Check for saved dark mode preference
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+
+    function toggleMenu(button) {
+      button.classList.toggle('active');
+      document.querySelector('nav').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

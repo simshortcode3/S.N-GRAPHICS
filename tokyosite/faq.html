@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ | S.N GRAPHICS</title>
+  <link rel="stylesheet" href="styles10.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+   <style>
+    body.dark-mode { background: #111827; color: #f3f4f6; }
+    .dark-mode .faq-card { background: #1f2937; }
+    .faq-section { padding: 2rem; max-width: 900px; margin: auto; }
+    .faq-card { background: white; margin: 1rem 0; padding: 1rem 1.5rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+    .faq-card:hover { transform: translateY(-5px); }
+    .faq-question { font-weight: 600; margin-bottom: 0.5rem; }
+    .faq-answer { font-size: 0.95rem; line-height: 1.5; }
+    .dark-mode-toggle, .floating-whatsapp, #scrollToTopBtn { position: fixed; z-index: 1000; }
+    .dark-mode-toggle { top: 20px; right: 80px; background: #6B21A8; border-radius: 15px; width: 50px; height: 26px; display: flex; align-items: center; padding: 3px; cursor: pointer; }
+    .dark-mode-toggle .toggle-thumb { background: white; width: 20px; height: 20px; border-radius: 50%; transition: transform 0.3s ease; transform: translateX(0); }
+    body.dark-mode .toggle-thumb { transform: translateX(24px); }
+    .floating-whatsapp { bottom: 20px; right: 20px; background: #6B21A8; color: #fff; border-radius: 50%; padding: 16px; font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    #scrollToTopBtn { bottom: 20px; left: 20px; background: #6B21A8; color: white; border: none; border-radius: 50%; padding: 14px; font-size: 20px; opacity: 0; visibility: hidden; transition: 0.4s; }
+    #scrollToTopBtn.show { opacity: 1; visibility: visible; }
+    footer { text-align: center; padding: 20px; background: #111827; color: #fff; }
+    footer a { color: #fff; margin: 0 10px; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+  <div class="dark-mode-toggle" onclick="toggleDarkMode()">
+    <div class="toggle-thumb"></div>
+  </div>
+
+  <header>
+    <button class="menu-toggle" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html" class="active">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="faq-section">
+    <h1>Frequently Asked Questions</h1>
+    <div class="faq-card">
+      <div class="faq-question">What services do you offer?</div>
+      <div class="faq-answer">We provide logo design, website development, social media kits, branding packages, and print design.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">How long does a typical project take?</div>
+      <div class="faq-answer">Most projects are completed within 5-10 business days depending on complexity.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">Do you require a deposit?</div>
+      <div class="faq-answer">Yes, we usually require a 50% deposit to start any project.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">Can you redesign my existing brand?</div>
+      <div class="faq-answer">Absolutely! We specialize in modernizing and refining existing brand identities.</div>
+    </div>
+  </section>
+
+  <a href="https://wa.me/254797723863" class="floating-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <button id="scrollToTopBtn" title="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2>Let's Work Together</h2>
+    <p>Interested in working with S.N GRAPHICS? Let's bring your vision to life. Reach out today!</p>
+    <div class="contact-buttons">
+      <a href="mailto:njengasimon007@gmail.com" class="email-btn">Email Me</a>
+      <a href="https://wa.me/254797723863" class="whatsapp-btn">WhatsApp</a>
+    </div>
+  </section>
+  <footer>
+    <p><b>&copy; <span id="year"></span> S.N GRAPHICS 2025.All rights reserved</b></p>
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="services.html"><i class="fas fa-cogs"></i></a>
+    <a href="portfolio.html"><i class="fas fa-briefcase"></i></a>
+    <a href="blog.html"><i class="fas fa-blog"></i></a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i></a>
+    <a href="careers.html"><i class="fas fa-users"></i></a>
+    <a href="contact.html"><i class="fas fa-envelope"></i></a><br>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+  </footer>
+  <script>
+    function toggleMenu(button) {
+      document.querySelector('.nav-menu').classList.toggle('active');
+      button.classList.toggle('active');
+    }
+    function toggleDarkMode() {
+      const body = document.body;
+      body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', body.classList.contains('dark-mode') ? 'enabled' : 'disabled');
+    }
+    window.onload = () => {
+      if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+      }
+      document.getElementById('year').textContent = new Date().getFullYear();
+    };
+    const scrollBtn = document.getElementById('scrollToTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('show', window.scrollY > 300);
+    });
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
